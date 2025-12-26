@@ -42,6 +42,20 @@ export interface SharedClients extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedHeadquarter extends Struct.ComponentSchema {
+  collectionName: 'components_shared_headquarters';
+  info: {
+    displayName: 'headquarter';
+  };
+  attributes: {
+    location: Schema.Attribute.String;
+    office: Schema.Attribute.String;
+    officeemail: Schema.Attribute.String;
+    officelocation: Schema.Attribute.String;
+    officephone: Schema.Attribute.String;
+  };
+}
+
 export interface SharedHomeServices extends Struct.ComponentSchema {
   collectionName: 'components_shared_home_services';
   info: {
@@ -143,6 +157,18 @@ export interface SharedPhase extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedPhone extends Struct.ComponentSchema {
+  collectionName: 'components_shared_phones';
+  info: {
+    displayName: 'phone';
+  };
+  attributes: {
+    icon: Schema.Attribute.String;
+    Label: Schema.Attribute.String;
+    value: Schema.Attribute.String;
+  };
+}
+
 export interface SharedQuote extends Struct.ComponentSchema {
   collectionName: 'components_shared_quotes';
   info: {
@@ -226,6 +252,7 @@ declare module '@strapi/strapi' {
       'shared.advantage': SharedAdvantage;
       'shared.client-list': SharedClientList;
       'shared.clients': SharedClients;
+      'shared.headquarter': SharedHeadquarter;
       'shared.home-services': SharedHomeServices;
       'shared.industry': SharedIndustry;
       'shared.landing-service': SharedLandingService;
@@ -234,6 +261,7 @@ declare module '@strapi/strapi' {
       'shared.milestone-card': SharedMilestoneCard;
       'shared.navbarlinks': SharedNavbarlinks;
       'shared.phase': SharedPhase;
+      'shared.phone': SharedPhone;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;

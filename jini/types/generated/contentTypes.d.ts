@@ -764,6 +764,35 @@ export interface ApiClientClient extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiContactInformationContactInformation
+  extends Struct.SingleTypeSchema {
+  collectionName: 'contact_informations';
+  info: {
+    displayName: 'contact-information';
+    pluralName: 'contact-informations';
+    singularName: 'contact-information';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    contact: Schema.Attribute.Component<'shared.phone', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::contact-information.contact-information'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -790,6 +819,36 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiHeadquarterHeadquarter extends Struct.SingleTypeSchema {
+  collectionName: 'headquarters';
+  info: {
+    displayName: 'headquarter';
+    pluralName: 'headquarters';
+    singularName: 'headquarter';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    badge: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    headquarter: Schema.Attribute.Component<'shared.headquarter', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::headquarter.headquarter'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1523,7 +1582,9 @@ declare module '@strapi/strapi' {
       'api::client-data.client-data': ApiClientDataClientData;
       'api::client-page.client-page': ApiClientPageClientPage;
       'api::client.client': ApiClientClient;
+      'api::contact-information.contact-information': ApiContactInformationContactInformation;
       'api::global.global': ApiGlobalGlobal;
+      'api::headquarter.headquarter': ApiHeadquarterHeadquarter;
       'api::home-service.home-service': ApiHomeServiceHomeService;
       'api::industry.industry': ApiIndustryIndustry;
       'api::landinghero.landinghero': ApiLandingheroLandinghero;

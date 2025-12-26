@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_headquarters",
+  "info": {
+    "displayName": "headquarter"
+  },
+  "options": {},
+  "attributes": {
+    "location": {
+      "type": "string"
+    },
+    "office": {
+      "type": "string"
+    },
+    "officelocation": {
+      "type": "string"
+    },
+    "officephone": {
+      "type": "string"
+    },
+    "officeemail": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
