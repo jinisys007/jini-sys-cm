@@ -6,6 +6,6 @@ export default ({ env }) => ({
   },
   transfer: {
     enabled: true,
-    token: env("TRANSFER_TOKEN"),
+    token: env("TRANSFER_TOKEN_SALT"),
   },
 });

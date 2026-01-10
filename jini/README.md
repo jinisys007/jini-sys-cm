@@ -59,3 +59,5 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+
+8c7b2afa11bde813fd081ecfd1537de1eee2b8bf03bcd617fe952b260fe6c9da01c79fb3fd5ec4bf630504c238151a7c0b7fe3240d632ac2fa567e8f50f871d0af77634bd0ca83654054d5da2747870dfc40c7a1608f6ffcfe86e3807332e00cd0f733bae409426809516778460866b2f7a495aebdb12ffce63ee2625f56ad65
