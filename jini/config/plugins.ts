@@ -2,10 +2,9 @@ export default ({ env }) => ({
   "strapi-cache": {
     enabled: true,
     config: {
-      provider: "memory", // or 'redis'
+      provider: "memory",
       max: 10000,
-      ttl: "1h",
-      cacheableRoutes: ["/api"], // optional
+      ttl: 3600, // 1 hour in seconds (not '1h')
     },
   },
 });
